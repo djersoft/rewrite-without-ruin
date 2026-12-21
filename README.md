@@ -23,6 +23,7 @@ go test -race ./...
 | `ch02` | 2. Should You Migrate at All? |
 | `ch03` | 3. Reading the Old System |
 | `ch04` | 4. Characterization Tests |
+| `ch05` | 5. Laying Out a Go Project Next to Legacy Code |
 
 More folders are added as chapters are written.
 
