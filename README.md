@@ -20,6 +20,7 @@ go test -race ./...
 | Folder | Book chapter |
 |---|---|
 | `ch01` | 1. Why Big Migrations Fail |
+| `ch02` | 2. Should You Migrate at All? |
 
 More folders are added as chapters are written.
 
