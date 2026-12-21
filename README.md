@@ -21,9 +21,22 @@ go test -race ./...
 |---|---|
 | `ch01` | 1. Why Big Migrations Fail |
 | `ch02` | 2. Should You Migrate at All? |
-| `ch03` | 3. Reading the Old System (includes the COBOL program, `ch03/legacy`, which hasn't been compiled) |
+| `ch03` | 3. Reading the Old System |
 
 More folders are added as chapters are written.
+
+## The COBOL programs
+
+A `legacy` folder holds the old program for that chapter, along with output it really produced. The Go tests compare against that output, so you don't need a COBOL compiler to run them. The programs were compiled with GnuCOBOL 3.1.2. To run one yourself on Ubuntu:
+
+```bash
+sudo apt install gnucobol3
+cd ch03/legacy
+mkdir -p /tmp/billcalc
+cobc -x -o /tmp/billcalc/billcalc BILLCALC.cbl
+cp readings.txt /tmp/billcalc/READINGS
+cd /tmp/billcalc && ./billcalc && cat BILLS
+```
 
 ## About this repository
 

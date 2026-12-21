@@ -1,6 +1,7 @@
 package billcalc
 
 import (
+	"fmt"
 	"os"
 	"slices"
 	"strings"
@@ -33,8 +34,7 @@ func run(rs []Reading) []Bill {
 	return out
 }
 
-// The table in section 3.6. The amounts were worked out by hand from
-// the COBOL.
+// The table in section 3.6.
 func TestSampleBills(t *testing.T) {
 	want := []Bill{
 		{10001, 4200, 2964, []Rule{Residential}},
@@ -59,6 +59,24 @@ func TestSampleBills(t *testing.T) {
 	}
 	if n := Count(got)[Residential]; n != 4 {
 		t.Errorf("residential fired %d times, want 4", n)
+	}
+}
+
+// bills.txt is what BILLCALC.cbl itself wrote for readings.txt, when
+// compiled with GnuCOBOL 3.1.2.
+func TestMatchesTheRealProgram(t *testing.T) {
+	data, err := os.ReadFile("../legacy/bills.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := strings.Fields(string(data))
+	var got []string
+	for _, b := range run(readings(t)) {
+		got = append(got,
+			fmt.Sprintf("%07d%06d%09d", b.Account, b.Usage, b.Amount))
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("got  %v\nwant %v", got, want)
 	}
 }
 
