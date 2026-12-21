@@ -1,0 +1,10 @@
+# Go build and test output
+*.test
+*.out
+/bin/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
