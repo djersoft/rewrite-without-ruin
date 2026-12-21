@@ -21,6 +21,7 @@ go test -race ./...
 |---|---|
 | `ch01` | 1. Why Big Migrations Fail |
 | `ch02` | 2. Should You Migrate at All? |
+| `ch03` | 3. Reading the Old System (includes the COBOL program, `ch03/legacy`, which hasn't been compiled) |
 
 More folders are added as chapters are written.
 
