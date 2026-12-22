@@ -43,3 +43,4 @@ jobs:
           cache: false
       - run: bash ch07/run-tests.sh
       - run: CHAPTER=ch12 bash ch07/run-tests.sh
+      - run: CHAPTER=ch13 bash ch07/run-tests.sh

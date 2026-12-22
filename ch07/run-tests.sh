@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs database tests against throwaway PostgreSQL containers. They're
 # the Chapter 7 tests, unless CHAPTER says otherwise (CHAPTER=ch12).
+# fsync=off is fast, and only for data that you can throw away.
 # Usage (inside WSL or Linux): bash ch07/run-tests.sh [versions...]
 # Default PostgreSQL versions: 17 18. Extra arguments for go test can be
 # given in TEST_ARGS.
@@ -15,7 +16,7 @@ check() { # check VERSION PORT
   local name="rewrite-$chapter-pg$1" result
   docker rm -f "$name" >/dev/null 2>&1
   docker run -d --rm --name "$name" -p "127.0.0.1:$2:5432" \
-    -e POSTGRES_PASSWORD=throwaway-test-only "postgres:$1" >/dev/null || return 1
+    -e POSTGRES_PASSWORD=throwaway-test-only "postgres:$1" -c fsync=off >/dev/null || return 1
   for _ in $(seq 1 60); do
     docker exec "$name" pg_isready -q -U postgres -h 127.0.0.1 && break
     sleep 1

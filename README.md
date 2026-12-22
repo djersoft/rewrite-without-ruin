@@ -31,6 +31,7 @@ go test -race ./...
 | `ch10` | 10. Branch by Abstraction |
 | `ch11` | 11. Parallel Runs and Shadow Traffic |
 | `ch12` | 12. Moving Data |
+| `ch13` | 13. Feature Flags and Gradual Cutover |
 
 More folders are added as chapters are written.
 
@@ -41,6 +42,7 @@ The Chapter 7 tests need PostgreSQL, and `go test ./...` skips them without it. 
 ```bash
 bash ch07/run-tests.sh
 CHAPTER=ch12 bash ch07/run-tests.sh
+CHAPTER=ch13 bash ch07/run-tests.sh
 ```
 
 They use pgx v5.7.2, the PostgreSQL driver for Go.
