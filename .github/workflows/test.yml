@@ -42,3 +42,4 @@ jobs:
           go-version: ${{ matrix.go }}
           cache: false
       - run: bash ch07/run-tests.sh
+      - run: CHAPTER=ch12 bash ch07/run-tests.sh

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Runs the Chapter 7 tests against throwaway PostgreSQL containers.
+# Runs database tests against throwaway PostgreSQL containers. They're
+# the Chapter 7 tests, unless CHAPTER says otherwise (CHAPTER=ch12).
 # Usage (inside WSL or Linux): bash ch07/run-tests.sh [versions...]
 # Default PostgreSQL versions: 17 18. Extra arguments for go test can be
 # given in TEST_ARGS.
@@ -8,9 +9,10 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 command -v go >/dev/null || export PATH="$PATH:/usr/local/go/bin"
 [ $# -eq 0 ] && set -- 17 18
+chapter=${CHAPTER:-ch07}
 
 check() { # check VERSION PORT
-  local name="rewrite-ch07-pg$1" result
+  local name="rewrite-$chapter-pg$1" result
   docker rm -f "$name" >/dev/null 2>&1
   docker run -d --rm --name "$name" -p "127.0.0.1:$2:5432" \
     -e POSTGRES_PASSWORD=throwaway-test-only "postgres:$1" >/dev/null || return 1
@@ -20,14 +22,14 @@ check() { # check VERSION PORT
   done
   export DATABASE_URL="postgres://postgres:throwaway-test-only@127.0.0.1:$2/postgres?sslmode=disable"
   # shellcheck disable=SC2086
-  go test -race -count=1 ${TEST_ARGS:-} ./ch07/...
+  go test -race -count=1 ${TEST_ARGS:-} "./$chapter/..."
   result=$?
   docker rm -f "$name" >/dev/null
   echo "PostgreSQL $1, $(go version | cut -d' ' -f3): exit $result"
   return $result
 }
 
-port=55470 failures=0 jobs=()
+port=$((55000 + ${chapter#ch} * 10 + 400)) failures=0 jobs=()
 for v in "$@"; do
   check "$v" "$port" &
   jobs+=($!)
