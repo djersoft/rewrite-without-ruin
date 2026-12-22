@@ -26,6 +26,7 @@ go test -race ./...
 | `ch05` | 5. Laying Out a Go Project Next to Legacy Code |
 | `ch06` | 6. Fixed-Width Files, EBCDIC and Packed Decimal |
 | `ch07` | 7. Sharing a Legacy Database Safely |
+| `ch08` | 8. Bridges |
 
 More folders are added as chapters are written.
 
