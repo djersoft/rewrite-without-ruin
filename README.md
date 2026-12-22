@@ -24,6 +24,7 @@ go test -race ./...
 | `ch03` | 3. Reading the Old System |
 | `ch04` | 4. Characterization Tests |
 | `ch05` | 5. Laying Out a Go Project Next to Legacy Code |
+| `ch06` | 6. Fixed-Width Files, EBCDIC and Packed Decimal |
 
 More folders are added as chapters are written.
 
@@ -39,6 +40,8 @@ cobc -x -o /tmp/billcalc/billcalc BILLCALC.cbl
 cp readings.txt /tmp/billcalc/READINGS
 cd /tmp/billcalc && ./billcalc && cat BILLS
 ```
+
+`ch06/legacy/CUSTGEN.cbl` has to be compiled with `-fsign=EBCDIC`. It writes `custmast.dat` the way a mainframe would, and `custlist.txt` (Latin-1 text) with the same values. `codepages.txt` was made with `iconv`.
 
 ## About this repository
 
