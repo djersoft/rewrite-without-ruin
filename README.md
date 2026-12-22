@@ -27,6 +27,7 @@ go test -race ./...
 | `ch06` | 6. Fixed-Width Files, EBCDIC and Packed Decimal |
 | `ch07` | 7. Sharing a Legacy Database Safely |
 | `ch08` | 8. Bridges |
+| `ch09` | 9. The Strangler Pattern With a Go Reverse Proxy |
 
 More folders are added as chapters are written.
 
