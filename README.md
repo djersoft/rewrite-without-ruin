@@ -28,6 +28,7 @@ go test -race ./...
 | `ch07` | 7. Sharing a Legacy Database Safely |
 | `ch08` | 8. Bridges |
 | `ch09` | 9. The Strangler Pattern With a Go Reverse Proxy |
+| `ch10` | 10. Branch by Abstraction |
 
 More folders are added as chapters are written.
 
@@ -55,6 +56,8 @@ cd /tmp/billcalc && ./billcalc && cat BILLS
 ```
 
 `ch06/legacy/CUSTGEN.cbl` has to be compiled with `-fsign=EBCDIC`. It writes `custmast.dat` the way a mainframe would, and `custlist.txt` (Latin-1 text) with the same values. `codepages.txt` was made with `iconv`.
+
+`ch10/legacy/make-cases.sh` compiles `FEECALC.cbl` and records its answers. If `cobc` is installed, the Chapter 10 tests also run the real program.
 
 ## About this repository
 
