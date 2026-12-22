@@ -29,6 +29,7 @@ go test -race ./...
 | `ch08` | 8. Bridges |
 | `ch09` | 9. The Strangler Pattern With a Go Reverse Proxy |
 | `ch10` | 10. Branch by Abstraction |
+| `ch11` | 11. Parallel Runs and Shadow Traffic |
 
 More folders are added as chapters are written.
 
