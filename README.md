@@ -25,8 +25,19 @@ go test -race ./...
 | `ch04` | 4. Characterization Tests |
 | `ch05` | 5. Laying Out a Go Project Next to Legacy Code |
 | `ch06` | 6. Fixed-Width Files, EBCDIC and Packed Decimal |
+| `ch07` | 7. Sharing a Legacy Database Safely |
 
 More folders are added as chapters are written.
+
+## The database tests
+
+The Chapter 7 tests need PostgreSQL, and `go test ./...` skips them without it. With Docker running, this starts throwaway PostgreSQL 17 and 18 containers, tests against both, and removes them:
+
+```bash
+bash ch07/run-tests.sh
+```
+
+They use pgx v5.7.2, the PostgreSQL driver for Go.
 
 ## The COBOL programs
 

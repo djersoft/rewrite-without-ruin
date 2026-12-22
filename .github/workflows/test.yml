@@ -27,3 +27,18 @@ jobs:
         run: test -z "$(gofmt -l .)"
       - run: go vet ./...
       - run: go test -race -count=1 ./...
+
+  database:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ["1.23.4", "1.27.3"]
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - run: bash ch07/run-tests.sh
