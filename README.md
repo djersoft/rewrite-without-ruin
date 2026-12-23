@@ -43,8 +43,10 @@ go test -race ./...
 | `ch22` | 22. Turning Off the Old System for Good |
 | `ch23` | 23. People |
 | `ch24` | 24. Capstone |
+| `typemap` | Appendix B: COBOL to Go types |
+| `solutions` | Appendix D: answers to the exercises |
 
-More folders are added as chapters are written.
+Chapter 25 has no code. The answers that need a database are in `ch07`.
 
 ## The database tests
 
@@ -56,7 +58,7 @@ CHAPTER=ch12 bash ch07/run-tests.sh
 CHAPTER=ch13 bash ch07/run-tests.sh
 ```
 
-They use pgx v5.7.2, the PostgreSQL driver for Go.
+They use pgx v5.7.2, the PostgreSQL driver for Go. Apart from that and `golang.org/x/text`, which one of the answers uses, everything is in the standard library.
 
 ## The COBOL programs
 
@@ -72,6 +74,8 @@ cd /tmp/billcalc && ./billcalc && cat BILLS
 ```
 
 `ch06/legacy/CUSTGEN.cbl` has to be compiled with `-fsign=EBCDIC`. It writes `custmast.dat` the way a mainframe would, and `custlist.txt` (Latin-1 text) with the same values. `codepages.txt` was made with `iconv`.
+
+`typemap/legacy/run.sh` and `ch24/legacy/run.sh` compile their programs and make their files again.
 
 `ch10/legacy/make-cases.sh` compiles `FEECALC.cbl` and records its answers. If `cobc` is installed, the Chapter 10 tests also run the real program.
 
