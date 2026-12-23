@@ -1,0 +1,8 @@
+# what | who could explain it tomorrow | where it's written down
+hydrant bills | Ruth, Sam, Ana | quirks.go
+reading estimates | Ruth, Sam, Ana |
+bank file | Sam, Ruth |
+year-end tax report | Ruth | tax-notes.md
+starting again at 3am | Ruth |
+server 10.0.4.17 | |
+new billing | Ana | README.md

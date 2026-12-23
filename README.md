@@ -41,6 +41,7 @@ go test -race ./...
 | `ch20` | 20. Performance |
 | `ch21` | 21. Cutover Day |
 | `ch22` | 22. Turning Off the Old System for Good |
+| `ch23` | 23. People |
 
 More folders are added as chapters are written.
 
