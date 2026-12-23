@@ -33,6 +33,7 @@ go test -race ./...
 | `ch12` | 12. Moving Data |
 | `ch13` | 13. Feature Flags and Gradual Cutover |
 | `ch14` | 14. Replacing Nightly Batch Jobs |
+| `ch15` | 15. Numbers |
 
 More folders are added as chapters are written.
 
