@@ -35,6 +35,7 @@ go test -race ./...
 | `ch14` | 14. Replacing Nightly Batch Jobs |
 | `ch15` | 15. Numbers |
 | `ch16` | 16. Dates |
+| `ch17` | 17. Strings |
 
 More folders are added as chapters are written.
 
