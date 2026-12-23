@@ -36,6 +36,7 @@ go test -race ./...
 | `ch15` | 15. Numbers |
 | `ch16` | 16. Dates |
 | `ch17` | 17. Strings |
+| `ch18` | 18. The Bugs Users Depend On |
 
 More folders are added as chapters are written.
 
