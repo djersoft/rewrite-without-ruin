@@ -37,6 +37,7 @@ go test -race ./...
 | `ch16` | 16. Dates |
 | `ch17` | 17. Strings |
 | `ch18` | 18. The Bugs Users Depend On |
+| `ch19` | 19. Observability for Two Systems at Once |
 
 More folders are added as chapters are written.
 
