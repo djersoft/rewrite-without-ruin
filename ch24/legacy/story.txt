@@ -1,0 +1,10 @@
+Version 1: the program from Chapter 14
+  2027-03-11: 1 problems, the first one is
+    current: strconv.ParseUint: parsing "      ": invalid syntax
+Version 2: puts readings aside
+  2027-04-01: 98 problems, the first one is
+    0040001: was 5421, is 5166
+Version 3: knows the April rates
+  2027-05-01: ready, after 30 good nights
+    the same 2964, hydrants 32, no reading 4
+    the old bills for those come to $10434.67

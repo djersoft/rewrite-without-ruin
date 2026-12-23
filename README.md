@@ -42,6 +42,7 @@ go test -race ./...
 | `ch21` | 21. Cutover Day |
 | `ch22` | 22. Turning Off the Old System for Good |
 | `ch23` | 23. People |
+| `ch24` | 24. Capstone |
 
 More folders are added as chapters are written.
 
