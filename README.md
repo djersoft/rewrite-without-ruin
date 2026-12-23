@@ -32,6 +32,7 @@ go test -race ./...
 | `ch11` | 11. Parallel Runs and Shadow Traffic |
 | `ch12` | 12. Moving Data |
 | `ch13` | 13. Feature Flags and Gradual Cutover |
+| `ch14` | 14. Replacing Nightly Batch Jobs |
 
 More folders are added as chapters are written.
 
