@@ -77,7 +77,7 @@ func Thru(all []string, from, to string) ([]string, error) {
 	a, b := slices.Index(all, from), slices.Index(all, to)
 	switch {
 	case a < 0 || b < 0:
-		return nil, fmt.Errorf("%s or %s isn't in the program", from, to)
+		return nil, fmt.Errorf("there's no %s or no %s", from, to)
 	case b < a:
 		return nil, fmt.Errorf("%s comes before %s: ask somebody", to,
 			from)

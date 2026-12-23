@@ -17,7 +17,8 @@ func TestExerciseFunction(t *testing.T) {
 	a := get(t, web, "0040001")
 	change := func(addr string) (ok bool) {
 		t.Helper()
-		err := web.QueryRow(ctx, "SELECT portal.change_email($1, $2, $3)",
+		err := web.QueryRow(ctx,
+			"SELECT portal.change_email($1, $2, $3)",
 			a.Number, a.Version, addr).Scan(&ok)
 		if err != nil {
 			t.Fatal(err)
@@ -119,7 +120,7 @@ func TestExerciseColumns(t *testing.T) {
 	if got := value(t, db, sql); got != want {
 		t.Error(got)
 	}
-	exec(t, db, "ALTER TABLE account ALTER email TYPE char(60)")
+	exec(t, db, "ALTER TABLE account ADD phone char(12)")
 	if value(t, db, sql) == want {
 		t.Error("it didn't notice")
 	}
