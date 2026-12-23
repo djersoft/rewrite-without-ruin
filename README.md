@@ -39,6 +39,7 @@ go test -race ./...
 | `ch18` | 18. The Bugs Users Depend On |
 | `ch19` | 19. Observability for Two Systems at Once |
 | `ch20` | 20. Performance |
+| `ch21` | 21. Cutover Day |
 
 More folders are added as chapters are written.
 
