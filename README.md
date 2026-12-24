@@ -1,6 +1,6 @@
 # Rewrite Without Ruin: companion code
 
-This is the code for *Rewrite Without Ruin: Moving Legacy Systems to Go Without Breaking Production*, a book in progress. Every Go listing in the book comes from this repository and is tested here.
+This is the code for *Rewrite Without Ruin: Moving Legacy Systems to Go with Zero Business Impact*, a book in progress. Every Go listing in the book comes from this repository and is tested here.
 
 ## What you need
 
